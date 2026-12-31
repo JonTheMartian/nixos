@@ -1,0 +1,119 @@
+{
+    "height": 32,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+    ],
+    "modules-right": [
+        "tray",
+        "backlight",
+        "battery",
+        "pulseaudio",
+        "network",
+        "clock"
+    ],
+//    "modules-right": [
+//        "tray",
+//        "pulseaudio",
+//        "network",
+//        "cpu",
+//        "memory",
+//        "clock"
+//    ],
+    "spacing": 14,
+
+    "backlight": {
+      "interval": 1,
+      "format": "Bgt: {percent}%",
+//      "format": " {icon} {percent}% ",
+//      "format-icons": ["󰝦", "󰪞", "󰪟", "󰪠", "󰪡", "󰪢", "󰪣", "󰪤", "󰪥"],
+      "tooltip-format": "Brilho: {percent}%"
+    },
+
+    "battery": {
+      "interval": 60,
+      "states": {
+        "critical": 15,
+        "warning": 20
+      },
+      "format": "Bat: {capacity}%",
+//      "format": " {icon} Bat: {capacity}% ",
+//      "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+      "on-click": "alacritty -e btop",
+      "tooltip": false,
+      "events": {
+        "on-charging": "dunstify --urgency normal 'Carregador conectado'",
+        "on-charging-100": "dunstify --urgency normal 'Carga completa'",
+        "on-discharging": "dunstify --urgency normal 'Carregador desconectado'",
+        "on-discharging-critical": "dunstify --urgency critical 'Bateria fraca' 'Conecte o carregador.'",
+        "on-discharging-warning": "dunstify --urgency normal 'Bateria fraca' 'Conecte o carregador.'"
+      }
+    },
+
+    "clock": {
+      "interval": 1,
+      "format": "{:L%a, %e %b %Y, %H:%M}",
+//      "format": " 󰃭 {:L%a, %e %b %Y, %H:%M} ",
+      "on-click": "gnome-calendar",
+      "tooltip-format": "{:L%A, %e de %B de %Y, %H:%M:%S}"
+    },
+
+    "cpu": {
+      "interval": 1,
+      "format": "CPU: {usage}%",
+//      "format": " 󰍛 CPU: {usage}% ",
+      "on-click": "alacritty -e btop",
+      "tooltip-format": "CPU: {usage}% de uso"
+    },
+
+    "memory": {
+      "interval": 1,
+      "format": "RAM: {used} GiB",
+//      "format": "  RAM: {used} GiB ",
+      "on-click": "alacritty -e btop",
+      "tooltip-format": "RAM: {used} GiB usados de {total} GiB"
+    },
+
+    "pulseaudio": {
+      "format": "Vol: {volume}%",
+      "format-bluetooth": "Vol: {volume}%",
+      "format-muted": "Vol: {volume}% (mudo)",
+//      "format": " {icon} Vol: {volume}% ",
+//      "format-bluetooth": " 󰂰 Vol: {volume}% ",
+//      "format-muted": " 󰸈 Vol: {volume}% ",
+//      "format-icons": {
+//        "default": ["󰕿", "󰖀", "󰕾"],
+//        "headphone": "󰋋",
+//        "headphone-muted": "󰟎",
+//        "headset": "󰋎",
+//        "headset-muted": "󰋐",
+//        "car": "󰄋",
+//        "car-muted": "󰸜",
+//        "phone": "󰏲",
+//        "phone-muted": "󰷯"
+//      },
+      "on-click": "pavucontrol",
+      "tooltip-format": "{desc} ({volume}%)"
+    },
+
+    "network": {
+      "interval": 1,
+      "format-ethernet": "{ifname}: online",
+      "format-wifi": "{ifname}: online",
+      "format-linked": "{ifname}: sem IP",
+      "format-disconnected": "{ifname}: offline",
+      "format-disabled": "{ifname}: offline",
+//      "format-ethernet": " 󰖟 {ifname}: up ",
+//      "format-wifi": " {icon} {ifname}: up ",
+//      "format-linked": " 󱉊 {ifname}: up ",
+//      "format-disconnected": " 󰪎 {ifname}: down ",
+//      "format-disabled": " 󰪎 {ifname}: down ",
+//      "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+      "tooltip-format-ethernet": "{ifname} via {ipaddr}/{cidr} ({frequency} GHz)",
+      "tooltip-format-wifi": "{essid} via {ipaddr}/{cidr} ({frequency} GHz)",
+      "tooltip-format-linked": "Obtendo endereço IP...",
+      "tooltip-format-disconnected": "Desconectado",
+      "tooltip-format-disabled": "Desabilitado"
+    }
+}

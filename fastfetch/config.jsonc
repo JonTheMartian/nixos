@@ -1,0 +1,23 @@
+{
+  "modules": [
+    "logo",
+    "title",
+    "separator",
+    "os",
+    "kernel",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "terminalfont",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "battery",
+    "locale",
+    "uptime",
+    "break",
+    "colors"
+  ]
+}
